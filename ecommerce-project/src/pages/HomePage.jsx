@@ -4,6 +4,7 @@ import { Header } from "../Components/Header";
 export function HomePage() {
   return (
     <>
+      <link rel="icon" type="image/svg+xml" href="../../../public/images/home-favicon.png" />
       <title>ecommerce project</title>
       <Header />
       <div className="home-page">

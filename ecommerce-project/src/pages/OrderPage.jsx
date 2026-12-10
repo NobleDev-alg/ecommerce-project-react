@@ -4,6 +4,7 @@ import { Header } from "../Components/Header";
 export function OrderPage() {
   return (
     <>
+      <link rel="icon" type="image/svg+xml" href="../../../public/images/orders-favicon.png" />
       <title>Orders</title>
 
       <Header />
