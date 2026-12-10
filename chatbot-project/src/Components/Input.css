@@ -1,0 +1,28 @@
+.chat-input {
+  padding: 12px 15px;
+  border-width: 1px;
+  border-radius: 10px;
+  flex-grow: 1;
+}
+.chat-button {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: none;
+  margin: 0px 10px;
+  font-size: 15px;
+  cursor: pointer;
+  color: whitesmoke;
+  background-color: rgb( 25, 135, 84);
+}
+.clear-button {
+  color: rgb(6, 6, 6);
+  background-color: rgb(230, 230, 230);
+}
+.input-container {
+  display: flex;
+  margin-bottom: 40px;
+}
+.loading-spinner {
+  height: 40px;
+  margin: -15px;
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <style>
+      body{
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .web-container{
+        display: flex;
+        flex-direction: column;
+      }
+      p{
+        font-size: 20px;
+
+      }
+      button{
+        padding:10px 15px;
+        margin: 5px;
+        border-radius: 5px;
+        border-width: 1px;
+        background-color: rgb(0, 123, 255);
+        border: none;
+        color: white;
+        cursor: pointer;
+      }
+      .web-input{
+        padding:10px;
+        margin: 5px;
+        border-radius: 5px;
+        border-width: 1px;
+        width:200px;
+      }
+      .button-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function Main() {
+        const [isShowing, setIsShowing] = React.useState(true);
+
+        function Showing(){
+          if(isShowing){
+            setIsShowing(false);
+          }else{
+            setIsShowing(true);
+          }
+        }
+        return(
+          <div className="web-container">
+            <p>Hello, welcome to my website</p>
+
+              <input placeHolder="Email" className="web-input"/>
+
+            <div>
+              <input placeHolder="PassWord" className="web-input" type={isShowing ? 'password' : 'type'}/>
+              <button onClick={
+                Showing
+              }>{isShowing ? 'Show' : 'Hide'}</button>
+            </div>
+
+            <div>
+              <button className="log-button">Login</button>
+              <button className="sign-button">Sign Up</button>
+            </div> 
+
+          </div>
+        );
+      }
+
+      function Time(){
+        const time = dayjs().format('HH : mm : ss');
+        const [isTime, setIsTime] = React.useState(time);
+
+        React.useEffect(() => {
+          setInterval(() => {
+            setIsTime(dayjs().format('HH : mm : ss'));
+            console.log('run codes')
+          }, 1000)
+        }, []);
+        return(
+          <>
+            {isTime}
+          </>
+        );
+      }
+      let number = 0;
+      function CounterProject() {
+        const [counter, setCounter] = React.useState(number);
+
+        function Count() {
+          setCounter(number = number + 1);
+        }
+
+        function ResetCount() {
+          setCounter(number = 0);
+        }
+
+        function AutoCount() {
+            setInterval(() => {
+              setCounter(number = number + 1);
+            }, 1000);
+        }
+
+        return(
+          <div className="button-container">
+          <button onClick={
+            Count
+          }>Click {counter}{counter <= 1 ? ' time' : ' times'}</button>
+          
+          <button onClick={
+            ResetCount
+          }>Reset</button>
+          
+          <button onClick={
+            AutoCount
+          }>Auto Click</button>
+          </div>
+        );
+      }
+
+      function App(){
+        return(
+          <>
+            <Main />
+          </>
+        );
+      }
+      
+      
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+
+    </script>
+  </body>
+</html>
