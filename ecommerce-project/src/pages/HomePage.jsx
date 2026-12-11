@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import "./HomePage.css";
 import "../Components/header.css";
 import { Header } from "../Components/Header";
+import { FormatMoney } from "../utils/Money";
 export function HomePage({ cart }) {
   const [products, setProducts] = useState([]);
   useEffect(() => {
@@ -43,7 +44,7 @@ export function HomePage({ cart }) {
                 </div>
 
                 <div className="product-price">
-                  ${(product.priceCents / 100).toFixed(2)}
+                  {FormatMoney(product.priceCents)}
                 </div>
 
                 <div className="product-quantity-container">
