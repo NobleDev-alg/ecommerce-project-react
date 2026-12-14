@@ -1,11 +1,11 @@
-import "../Components/Header";
+import "../../Components/Header";
 import "./OrdersPage.css";
 import axios from "axios";
 import dayjs from "dayjs";
-import { Header } from "../Components/Header";
+import { Header } from "../../Components/Header";
 import { useState, useEffect, Fragment } from "react";
-import BuyAgainIcon from "../assets/images/icons/buy-again.png";
-import { FormatMoney } from "../utils/Money";
+import BuyAgainIcon from "../../assets/images/icons/buy-again.png";
+import { FormatMoney } from "../../utils/Money";
 export function OrderPage({ cart }) {
   const [Orders, setOrders] = useState([]);
 
@@ -19,7 +19,7 @@ export function OrderPage({ cart }) {
       <link
         rel="icon"
         type="image/svg+xml"
-        href="../../../public/images/orders-favicon.png"
+        href="../../../../public/images/orders-favicon.png"
       />
       <title>Orders</title>
 
