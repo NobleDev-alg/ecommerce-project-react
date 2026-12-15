@@ -19,7 +19,7 @@ export function CheckoutHeader({cart}) {
               <img className="mobile-logo" src={MobileLogo} />
             </Link>
           </div>
-
+        
           <div className="checkout-header-middle-section">
             Checkout (
             <Link className="return-to-home-link" to="/">

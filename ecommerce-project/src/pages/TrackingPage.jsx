@@ -2,12 +2,12 @@ import { Header } from "../Components/Header";
 import { Link } from "react-router";
 import "../Components/header.css";
 import "./TrackingPage.css";
-export function TrackingPage() {
+export function TrackingPage({cart}) {
   return (
     <>
       <title>Tacking</title>
 
-      <Header />
+      <Header cart={cart}/>
 
       <div className="tracking-page">
         <div className="order-tracking">
