@@ -25,7 +25,7 @@ function App() {
       <Route path="checkout" element={<CheckoutPage cart={cart}/>} />
       <Route path="orders" element={<OrderPage cart={cart}/>}></Route>
       <Route path="tracking/:orderId/:productId" element={<TrackingPage cart={cart}/>}></Route>
-      <Route path="*" element={<NotFoundPage />}></Route>
+      <Route path="*" element={<NotFoundPage cart={cart}/>} ></Route>
     </Routes>
       
   );
