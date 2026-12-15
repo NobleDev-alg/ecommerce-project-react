@@ -25,6 +25,15 @@ export function TrackingPage({ cart }) {
     return item.productId === productId;
   });
 
+  const totalDeliveryTimeMs = selectedProduct.estimatedDeliveryTimeMs - OrderItems.orderTimeMs; 
+
+  let timePassedMs = dayjs().valueOf() - OrderItems.orderTimeMs;
+
+  timePassedMs = totalDeliveryTimeMs * 1;
+ 
+  const deliveryProgress = (timePassedMs / totalDeliveryTimeMs) * 100;
+
+
   return (
     <>
       <title>Tacking</title>
@@ -38,8 +47,7 @@ export function TrackingPage({ cart }) {
           </Link>
 
               <Fragment key={productId}>
-                <div className="delivery-date">
-                  Arriving on{" "}
+                <div className="delivery-date">{deliveryProgress >= 100 ? 'Delivered on' : 'Arriving on'}{" "}
                   {dayjs(selectedProduct.estimatedDeliveryTimeMs).format("MMMM D")}
                 </div>
 
@@ -50,14 +58,14 @@ export function TrackingPage({ cart }) {
                 <img className="product-image" src={selectedProduct.product.image} />
               </Fragment>
 
-          <div className="progress-labels-container">
-            <div className="progress-label">Preparing</div>
-            <div className="progress-label current-status">Shipped</div>
-            <div className="progress-label">Delivered</div>
+          <div className="progress-labels-container" >
+            <div className={`progress-label ${deliveryProgress < 33 &&'current-status'}`}>Preparing</div>
+            <div className={`progress-label ${deliveryProgress >= 33 && deliveryProgress < 100  && 'current-status'}`}>Shipped</div>
+            <div className={`progress-label ${deliveryProgress === 100 && 'current-status'}`}>Delivered</div>
           </div>
 
           <div className="progress-bar-container">
-            <div className="progress-bar"></div>
+            <div className="progress-bar" style={{width: `${deliveryProgress}%`}}></div>
           </div>
         </div>
       </div>
