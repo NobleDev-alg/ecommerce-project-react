@@ -28,7 +28,7 @@ export function OrderDetailsGrid({Order, BuyAgainIcon}) {
               </div>
 
               <div className="product-actions">
-                <a href="tracking">
+                <a href={`/tracking/${Order.id}/${item.product.id}`}>
                   <button className="track-package-button button-secondary">
                     Track package
                   </button>
