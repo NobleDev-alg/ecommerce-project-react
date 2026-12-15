@@ -2,12 +2,34 @@ import { Header } from "../Components/Header";
 import { Link } from "react-router";
 import "../Components/header.css";
 import "./TrackingPage.css";
-export function TrackingPage({cart}) {
+import { useParams } from "react-router";
+import axios from "axios";
+import { Fragment, useEffect, useState } from "react";
+import dayjs from "dayjs";
+
+export function TrackingPage({ cart }) {
+  const { orderId, productId } = useParams();
+
+  const [OrderItems, setOrderItems] = useState(null);
+
+  useEffect(() => {
+    axios.get(`/api/orders/${orderId}?expand=products`).then((response) => {
+      setOrderItems(response.data);
+    });
+  }, [orderId]);
+  if (!OrderItems) {
+    return null;
+  }
+
+  const selectedProduct = OrderItems.products.find((item) => {
+    return item.productId === productId;
+  });
+
   return (
     <>
       <title>Tacking</title>
 
-      <Header cart={cart}/>
+      <Header cart={cart} />
 
       <div className="tracking-page">
         <div className="order-tracking">
@@ -15,18 +37,18 @@ export function TrackingPage({cart}) {
             View all orders
           </Link>
 
-          <div className="delivery-date">Arriving on Monday, June 13</div>
+              <Fragment key={productId}>
+                <div className="delivery-date">
+                  Arriving on{" "}
+                  {dayjs(selectedProduct.estimatedDeliveryTimeMs).format("MMMM D")}
+                </div>
 
-          <div className="product-info">
-            Black and Gray Athletic Cotton Socks - 6 Pairs
-          </div>
+                <div className="product-info">{selectedProduct.product.name}</div>
 
-          <div className="product-info">Quantity: 1</div>
+                <div className="product-info">Quantity: {selectedProduct.quantity}</div>
 
-          <img
-            className="product-image"
-            src="images/products/athletic-cotton-socks-6-pairs.jpg"
-          />
+                <img className="product-image" src={selectedProduct.product.image} />
+              </Fragment>
 
           <div className="progress-labels-container">
             <div className="progress-label">Preparing</div>
