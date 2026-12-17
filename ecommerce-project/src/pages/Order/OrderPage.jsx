@@ -6,7 +6,7 @@ import { useState, useEffect} from "react";
 import BuyAgainIcon from "../../assets/images/icons/buy-again.png";
 import { FormatMoney } from "../../utils/Money";
 import { OrdersGrid } from "./OrdersGrid";
-export function OrderPage({ cart }) {
+export function OrderPage({ cart, loadCart }) {
   const [Orders, setOrders] = useState([]);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export function OrderPage({ cart }) {
       <div className="orders-page">
         <div className="page-title">Your Orders</div>
 
-        <OrdersGrid Orders={Orders} BuyAgainIcon={BuyAgainIcon}/>
+        <OrdersGrid Orders={Orders} BuyAgainIcon={BuyAgainIcon} loadCart={loadCart}/>
       </div>
     </>
   );
