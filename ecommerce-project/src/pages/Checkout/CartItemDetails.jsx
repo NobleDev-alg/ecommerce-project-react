@@ -37,6 +37,14 @@ export function CartItemDetails({cartItem, loadCart}) {
   const NewQuantity = (event) => {
     setQuantity(Number(event.target.value));
   }
+
+  const EnterKey = async (event) => {
+    if(event.key === 'Enter'){
+      await UpdateQuantity();
+    }
+  }
+
+  
   return (
     <>
       <img className="product-image" src={cartItem.product.image} />
@@ -49,7 +57,7 @@ export function CartItemDetails({cartItem, loadCart}) {
         <div className="product-quantity">
           <span>
             Quantity:{" "}
-             <input type="text" value={quantity} onChange={NewQuantity} style={{width: "50px", display: !isUpdating ? "none" : "inline"}}  />
+             <input type="text" value={quantity} onChange={NewQuantity} style={{width: "50px", display: !isUpdating ? "none" : "inline"}}  onKeyDown={EnterKey}/>
              {!isUpdating && <span className="quantity-label">{cartItem.quantity}</span>}
           </span>
           <span className="update-quantity-link link-primary" onClick={UpdateQuantity}>{!isUpdating ? "Update" : "Save"}</span>
