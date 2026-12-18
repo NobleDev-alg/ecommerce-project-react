@@ -22,7 +22,6 @@ export function Header({ cart }) {
   }
 
   const navigation = () => {
-    console.log(Text);
     navigate(`/?search=${Text}`);
   }
   return(
@@ -38,8 +37,8 @@ export function Header({ cart }) {
         <div className="middle-section">
           <input className="search-bar" value={Text} onChange={getText} type="text" placeholder="Search" />
 
-          <button className="search-button">
-            <img className="search-icon" onClick={navigation} src={SearchIcon} />
+          <button className="search-button" onClick={navigation}>
+            <img className="search-icon" src={SearchIcon} />
           </button>
         </div>
 
