@@ -9,24 +9,27 @@ vi.mock("axios");
 describe("Porduct component", () => {
   let product;
   let loadCart;
+  let user;
 
   beforeEach(() => {
     product = {
-    id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-    image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-    name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
-    rating: {
-      stars: 4.5,
-      count: 87,
-    },
-    priceCents: 1090,
-    keywords: ["socks", "sports", "apparel"],
-  };
+      id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      image: "images/products/athletic-cotton-socks-6-pairs.jpg",
+      name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
+      rating: {
+        stars: 4.5,
+        count: 87,
+      },
+      priceCents: 1090,
+      keywords: ["socks", "sports", "apparel"],
+    };
 
-  loadCart = vi.fn(); // this a mock function
-  })
+    loadCart = vi.fn(); // this a mock function
 
-  it("displays product details correctly", () => {
+    user = userEvent.setup();
+  });
+
+  it("displays product details correctly", async () => {
     render(<Product product={product} loadCart={loadCart} />);
 
     expect(
@@ -46,19 +49,30 @@ describe("Porduct component", () => {
     );
 
     expect(screen.getByText("87")).toBeInTheDocument();
+
+    expect(screen.getByTestId("quantity-selector")).toHaveValue("1");
+
+    const updateQuantity = screen.getByTestId("quantity-selector");
+
+    await user.selectOptions(updateQuantity, '3');
+    expect(screen.getByTestId("quantity-selector")).toHaveValue("3");
   });
 
   it("adds a product to the cart", async () => {
-    
     render(<Product product={product} loadCart={loadCart} />);
 
-    const user = userEvent.setup();
+    let user = userEvent.setup();
+
+    const updateQuantity = screen.getByTestId("quantity-selector");
+    await user.selectOptions(updateQuantity, '3');
+
     const addToCartButton = screen.getByTestId("add-to-cart-button");
+    
     await user.click(addToCartButton);
 
     expect(axios.post).toHaveBeenCalledWith("/api/cart-items", {
       productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-      quantity: 1,
+      quantity: 3,
     });
     expect(loadCart).toHaveBeenCalled();
   });
