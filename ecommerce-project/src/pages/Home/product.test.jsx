@@ -1,27 +1,32 @@
-import { it, expect, describe, vi } from "vitest";
+import { it, expect, describe, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event"
+import userEvent from "@testing-library/user-event";
 import axios from "axios";
 import { Product } from "./product";
 
-vi.mock('axios');
+vi.mock("axios");
 
 describe("Porduct component", () => {
+  let product;
+  let loadCart;
+
+  beforeEach(() => {
+    product = {
+    id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+    image: "images/products/athletic-cotton-socks-6-pairs.jpg",
+    name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
+    rating: {
+      stars: 4.5,
+      count: 87,
+    },
+    priceCents: 1090,
+    keywords: ["socks", "sports", "apparel"],
+  };
+
+  loadCart = vi.fn(); // this a mock function
+  })
+
   it("displays product details correctly", () => {
-    const product = {
-      id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-      image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-      name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
-      rating: {
-        stars: 4.5,
-        count: 87,
-      },
-      priceCents: 1090,
-      keywords: ["socks", "sports", "apparel"],
-    };
-
-    const loadCart = vi.fn(); // this a mock function
-
     render(<Product product={product} loadCart={loadCart} />);
 
     expect(
@@ -33,7 +38,7 @@ describe("Porduct component", () => {
     expect(screen.getByTestId("product-image")).toHaveAttribute(
       "src",
       "images/products/athletic-cotton-socks-6-pairs.jpg",
-    );// we used getByTestId, to use this first give the targeted element an attribute then pass it here.
+    ); // we used getByTestId, to use this first give the targeted element an attribute then pass it here.
 
     expect(screen.getByTestId("product-rating")).toHaveAttribute(
       "src",
@@ -44,32 +49,17 @@ describe("Porduct component", () => {
   });
 
   it("adds a product to the cart", async () => {
-      const product = {
-        id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-        image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-        name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
-        rating: {
-          stars: 4.5,
-          count: 87,
-        },
-        priceCents: 1090,
-        keywords: ["socks", "sports", "apparel"],
-      };
+    
+    render(<Product product={product} loadCart={loadCart} />);
 
-      const loadCart = vi.fn(); // this a mock function
+    const user = userEvent.setup();
+    const addToCartButton = screen.getByTestId("add-to-cart-button");
+    await user.click(addToCartButton);
 
-      render(<Product product={product} loadCart={loadCart} />);
-
-      const user = userEvent.setup();
-      const addToCartButton = screen.getByTestId("add-to-cart-button");
-      await user.click(addToCartButton);
-
-      expect(axios.post).toHaveBeenCalledWith('/api/cart-items', 
-        {
-          productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
-          quantity: 1
-        }  
-      )
-      expect(loadCart).toHaveBeenCalled();
+    expect(axios.post).toHaveBeenCalledWith("/api/cart-items", {
+      productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity: 1,
     });
+    expect(loadCart).toHaveBeenCalled();
+  });
 });
