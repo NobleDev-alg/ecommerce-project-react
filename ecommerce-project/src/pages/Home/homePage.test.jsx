@@ -46,6 +46,7 @@ describe("Homepage component", () => {
 
     user = userEvent.setup();
   });
+
   it("displays products correctly", async () => {
     render(
      <MemoryRouter>
