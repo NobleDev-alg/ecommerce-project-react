@@ -9,6 +9,7 @@ vi.mock("axios");
 
 describe("Homepage component", () => {
   let loadCart;
+  let user;
   beforeEach(() => {
     loadCart = vi.fn();
 
@@ -42,6 +43,8 @@ describe("Homepage component", () => {
         };
       }
     });
+
+    user = userEvent.setup();
   });
   it("displays products correctly", async () => {
     render(
@@ -64,5 +67,41 @@ describe("Homepage component", () => {
       .getByText('Intermediate Size Basketball')
     ).toBeInTheDocument();
     
+
+    //get the element
+    let updateQuantity;
+    for(let i = 0; i <= 1; i++) {
+      if (i === 0){
+        updateQuantity = within(productContainer[i]).getByTestId('quantity-selector');
+        await user.selectOptions(updateQuantity, '2');
+      }else{
+        updateQuantity = within(productContainer[i]).getByTestId('quantity-selector');
+        await user.selectOptions(updateQuantity, '3');
+      } 
+    }
+    
+    await user.click(
+       within(productContainer[0]).getByTestId('add-to-cart-button')
+    );
+
+    await user.click(
+       within(productContainer[1]).getByTestId('add-to-cart-button')
+    );
+   
+    expect(
+      axios.post
+    ).toHaveBeenNthCalledWith(1, "/api/cart-items", {
+      productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity: 2,
+    })
+
+    expect(
+      axios.post
+    ).toHaveBeenNthCalledWith(2, "/api/cart-items", {
+      productId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+      quantity: 3,
+    })
+
+    expect(loadCart).toHaveBeenCalledTimes(2);
   });
 });

@@ -52,7 +52,7 @@ describe("Porduct component", () => {
 
     expect(screen.getByTestId("quantity-selector")).toHaveValue("1");
 
-    const updateQuantity = screen.getByTestId("quantity-selector");
+    const updateQuantity = screen.getByTestId("quantity-selector");//in order to update get the element 
 
     await user.selectOptions(updateQuantity, '3');
     expect(screen.getByTestId("quantity-selector")).toHaveValue("3");
